@@ -66,9 +66,9 @@
     const pilha = []; // [{key, layer}]
     if (forma === "dog") return dog(c, o);
 
-    let queijos = c.queijo || 0;
+    let queijos = Math.min(c.queijo || 0, 3);
     pilha.push(["paoBase", "paoBase"]);
-    const carnes = c.carne || 0;
+    const carnes = Math.min(c.carne || 0, 3);
     for (let i = 0; i < carnes; i++) { pilha.push(["carne" + i, "carne"]); if (queijos > 0) { pilha.push(["queijo" + i, "queijo"]); queijos--; } }
     ORDEM_B.slice(1).forEach((t) => {
       if (t === "carne") return;

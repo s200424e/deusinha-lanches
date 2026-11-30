@@ -97,14 +97,13 @@
         ? `<ul class="lista">${c.itens.map((it) => `<li data-id="${it.id}" data-busca="${esc((it.nome + " " + c.nome).toLowerCase())}"><span class="lic">${Lanche.icone(it.icone)}</span><span class="ln">${esc(it.nome)}<small>${brl(it.preco)}</small></span><span class="stepper" data-rapido="${it.id}"><button type="button" data-d="-1" aria-label="Tirar um ${esc(it.nome)}">−</button><output>0</output><button type="button" data-d="1" aria-label="Adicionar ${esc(it.nome)}">+</button></span></li>`).join("")}</ul>`
         : `<div class="grade">${c.itens.map((it) => `
           <button class="item" data-id="${it.id}" data-busca="${esc((it.nome + " " + c.nome + " " + (it.ing || []).join(" ") + " " + (it.desc || "") + (it.sabores ? " " + D.sabores.join(" ") : "")).toLowerCase())}">
-            <span>
+            <span class="i-txt">
               ${it.selo ? `<span class="selo-item">${esc(it.selo)}</span>` : ""}
               <h4>${esc(it.nome)}</h4>
               <p>${esc(it.desc || (it.ing ? ingTexto(it.ing) : it.sabores ? D.sabores.join(", ") : ""))}</p>
-              <span class="preco">${it.aPartir || it.tamanhos ? "<small>a partir de</small>" : ""}${brl(precoBase(it))}</span>
             </span>
             <span class="vis">${visual(ITENS[it.id])}</span>
-            <span class="mais" aria-hidden="true">+</span>
+            <span class="i-pe"><span class="preco">${it.aPartir || it.tamanhos ? "<small>a partir de</small>" : ""}${brl(precoBase(it))}</span><span class="mais" aria-hidden="true">+</span></span>
           </button>`).join("")}</div>`;
       return `<section class="secao" id="cat-${c.id}" data-cat="${c.id}"><h3>${esc(c.nome)} <small>${c.itens.length} ${c.itens.length > 1 ? "opções" : "opção"}</small></h3>${c.nota ? `<p class="nota">${esc(c.nota)}</p>` : ""}${corpo}</section>`;
     }).join("");
@@ -256,7 +255,7 @@
     $$(".item").forEach((b) => {
       const q = sacola.filter((l) => l.id === b.dataset.id).reduce((s, l) => s + l.qtd, 0);
       let tag = $(".na-sacola", b);
-      if (q && !tag) { tag = document.createElement("span"); tag.className = "na-sacola"; b.append(tag); }
+      if (q && !tag) { tag = document.createElement("span"); tag.className = "na-sacola"; $(".i-pe", b).insertBefore(tag, $(".mais", b)); }
       if (tag) { if (q) tag.textContent = `${q} na sacola`; else tag.remove(); }
     });
     // gaveta
@@ -341,7 +340,7 @@
     return L.join("\n");
   }
   function abrirZap(texto) {
-    const link = `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(texto)}`;
+    const link = `https://api.whatsapp.com/send?phone=${D.whatsapp}&text=${encodeURIComponent(texto)}`;
     if (!D.demo) { window.open(link, "_blank", "noopener"); return; }
     $("#demoMsg").textContent = texto; $("#demoAbrir").href = link; $("#demo").showModal();
   }
@@ -370,7 +369,7 @@
 
   /* ================= LINKS, MAPA, HORÁRIO, FAQ ================= */
   $$("[data-zap]").forEach((a) => {
-    a.href = `https://wa.me/${D.whatsapp}?text=${encodeURIComponent("Olá, D'Burguer! Vim pelo site 🍔")}`;
+    a.href = `https://api.whatsapp.com/send?phone=${D.whatsapp}&text=${encodeURIComponent("Olá, D'Burguer! Vim pelo site 🍔")}`;
     a.target = "_blank"; a.rel = "noopener";
   });
   $("#insta").href = `https://instagram.com/${D.instagram}`;
